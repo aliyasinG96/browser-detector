@@ -2,18 +2,22 @@
   function detectBrowser() {
     const ua = navigator.userAgent;
 
+    // UC Browser
     if (/UCBrowser|UBrowser/i.test(ua)) {
       return { browser: 'UC Browser', allowed: true };
     }
 
+    // Microsoft Edge
     if (/Edg\/|Edge\/|EdgA\/|EdgiOS\//.test(ua)) {
       return { browser: 'Microsoft Edge', allowed: true };
     }
 
-    if (
-      /Chrome\//.test(ua) &&
-      !/OPR\/|Opera|SamsungBrowser|Brave|Vivaldi|YaBrowser/i.test(ua)
-    ) {
+    // Google Chrome（排除 Opera、Brave、Vivaldi、Yandex 等）
+    if (/Chrome\//.test(ua) && !/OPR\/|Opera|SamsungBrowser|Brave|Vivaldi|YaBrowser/i.test(ua)) {
+      // 检查是不是百度浏览器内核
+      if (/baiduboxapp/i.test(ua) || /BIDUBrowser/i.test(ua)) {
+        return { browser: 'Baidu Browser', allowed: true }; // 改成 false 可以禁止
+      }
       return { browser: 'Google Chrome', allowed: true };
     }
 
@@ -29,6 +33,7 @@
       '<li>Google Chrome</li>' +
       '<li>Microsoft Edge</li>' +
       '<li>UC Browser</li>' +
+      '<li>Baidu Browser (optional)</li>' +
       '</ul>' +
       '<p>Detected browser: <b>' + result.browser + '</b></p>' +
       '<p>Please open this site in one of the supported browsers.</p>' +
