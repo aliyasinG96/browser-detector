@@ -1,23 +1,28 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-  <title>Browser Check Demo</title>
+  <meta charset="UTF-8">
+  <title>浏览器检测演示</title>
   <script src="browser-check.js"></script>
 </head>
 <body>
-  <h1>Browser Check Demo</h1>
-  <p>Allowed browsers: Google Chrome, Microsoft Edge, UC Browser, Huawei, Honor, Xiaomi (MIUI), Oppo, Vivo.</p>
-  <p>Status: <span id="status">Checking...</span></p>
-  <p>Detected: <span id="detected">-</span></p>
-  <p>User-Agent: <span id="ua">-</span></p>
+  <h1>浏览器检测演示</h1>
+
+  <p>1. 当前系统：<span id="os">-</span></p>
+  <p>2. 浏览器：<span id="browser">-</span></p>
+  <p>3. 操作：<span id="action">-</span></p>
+
+  <p>允许的浏览器列表：谷歌 Chrome、Microsoft Edge、UC 浏览器、华为浏览器、荣耀浏览器、小米（MIUI）浏览器、Oppo 浏览器、vivo 浏览器。</p>
+  <p>当前浏览器的识别码：<span id="ua">-</span></p>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var result = window.__browserCheck;
       if (!result) return;
-      document.getElementById('status').textContent = result.allowed ? 'Allowed' : 'Blocked';
-      document.getElementById('detected').textContent = result.browser;
-      document.getElementById('ua').textContent = navigator.userAgent;
+      document.getElementById('os').textContent = result.os;
+      document.getElementById('browser').textContent = result.browser;
+      document.getElementById('action').textContent = result.action;
+      document.getElementById('ua').textContent = result.userAgent;
     });
   </script>
 </body>
