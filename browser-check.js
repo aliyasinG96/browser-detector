@@ -12,6 +12,31 @@
       return { browser: 'Microsoft Edge', allowed: true };
     }
 
+    // 华为 Huawei Browser
+    if (/HuaweiBrowser/i.test(ua)) {
+      return { browser: 'Huawei Browser', allowed: true };
+    }
+
+    // 荣耀 Honor Browser
+    if (/HonorBrowser/i.test(ua)) {
+      return { browser: 'Honor Browser', allowed: true };
+    }
+
+    // 小米 Xiaomi / MIUI Browser
+    if (/MiuiBrowser|XiaoMi\/MiuiBrowser/i.test(ua)) {
+      return { browser: 'Xiaomi Browser', allowed: true };
+    }
+
+    // Oppo / HeyTap Browser
+    if (/HeyTapBrowser|OppoBrowser/i.test(ua)) {
+      return { browser: 'Oppo Browser', allowed: true };
+    }
+
+    // vivo Browser
+    if (/VivoBrowser/i.test(ua)) {
+      return { browser: 'Vivo Browser', allowed: true };
+    }
+
     // Google Chrome（排除 Opera、Brave、Vivaldi、Yandex 等）
     if (/Chrome\//.test(ua) && !/OPR\/|Opera|SamsungBrowser|Brave|Vivaldi|YaBrowser/i.test(ua)) {
       // 检查是不是百度浏览器内核
@@ -33,6 +58,11 @@
       '<li>Google Chrome</li>' +
       '<li>Microsoft Edge</li>' +
       '<li>UC Browser</li>' +
+      '<li>Huawei Browser</li>' +
+      '<li>Honor Browser</li>' +
+      '<li>Xiaomi (MIUI) Browser</li>' +
+      '<li>Oppo Browser</li>' +
+      '<li>Vivo Browser</li>' +
       '<li>Baidu Browser (optional)</li>' +
       '</ul>' +
       '<p>Detected browser: <b>' + result.browser + '</b></p>' +
